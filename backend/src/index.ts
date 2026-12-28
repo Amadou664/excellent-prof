@@ -77,10 +77,16 @@ app.use(
   })
 );
 
+// Verifiee sans arret par Render/UptimeRobot : aucune requete SQL ici, sinon la base Neon
+// ne dort jamais et elle est facturee jour et nuit. Pour verifier la base : /health/db.
+app.get("/health", (_req, res) => {
+  res.json({ data: { status: "ok" } });
+});
+
 // Verifie aussi que la base de donnees repond, pas seulement que le process Express tourne :
-// un outil de supervision externe (UptimeRobot, etc.) branche sur cette route detecte ainsi une
+// a appeler a la main ou rarement, car chaque appel reveille la base Neon. Detecte une
 // vraie panne (DB injoignable) et pas seulement un serveur qui repond sans pouvoir rien faire.
-app.get("/health", async (_req, res) => {
+app.get("/health/db", async (_req, res) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
     res.json({ data: { status: "ok", database: "ok" } });

@@ -7,7 +7,7 @@ import { z } from "zod";
 // "/api/activity" : la requete technique qui alimente le journal (POST, chaque navigation cote
 // app) ou le consulte (GET, cote admin) n'est pas elle-meme une activite a raconter — la vraie
 // information (l'ecran ouvert) est deja enregistree via recordVue avec method = "VUE".
-const ROUTES_IGNOREES = new Set(["/health", "/api/activity"]);
+const ROUTES_IGNOREES = new Set(["/health", "/health/db", "/api/activity"]);
 
 /**
  * Enregistre une ligne du journal d'activite (ADMIN). Best effort : ne doit jamais faire
